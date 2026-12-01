@@ -27,7 +27,8 @@ def api_env(tmp_path, monkeypatch):
     frame["pop_tot"] = frame["gc_uca_km2_2025"] * 2000 + rng.normal(0, 5000, n)
     frame["pop_above_median"] = (frame["pop_tot"] > frame["pop_tot"].median()).astype(int)
 
-    X = frame[light.COLUMNS]
+    X = frame[light.COLUMNS].copy()
+    X["country"] = X["country"].astype("object")
     numeric, category = md.column_groups(X)
     model, _ = md.make_classifier("linear", numeric, category)
     model.fit(X, frame["pop_above_median"])
